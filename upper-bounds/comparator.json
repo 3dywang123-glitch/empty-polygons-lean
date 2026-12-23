@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Planar.constants_lt",
+    "Planar.exists_few_holes",
+    "Planar.exists_few_holes_decimal",
+    "Planar.h_le",
+    "Planar.exists_dense"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

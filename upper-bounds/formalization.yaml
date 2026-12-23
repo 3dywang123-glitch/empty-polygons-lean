@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Planar point sets with fewer empty convex polygons"
+  description: |-
+    Let P be a finite set of points in the plane, no three of them on a line. A k-hole of P is a set of k points of P in convex position whose convex hull contains no other point of P. Let h_k(n) be the smallest number of k-holes of a set of n points. By a construction of Horton (1983), h_k(n) = 0 for k ≥ 7. For k = 3, 4, 5, 6 it is known that h_k(n) grows at most quadratically, and the best upper bounds known to us are those of Bárány and Valtr (2004), namely 1.6196n², 1.9397n², 1.0207n² and 0.2006n², up to an additive o(n²).
+
+    This project proves that for all sufficiently large n there is a set of n points with at most 1.6015n² 3-holes, at most 1.8923n² 4-holes, at most 0.9801n² 5-holes and at most 0.1894n² 6-holes, all at the same time, and without k-holes for k ≥ 7. Consequently h_3(n) ≤ 1.6015n², h_4(n) ≤ 1.8923n², h_5(n) ≤ 0.9801n² and h_6(n) ≤ 0.1894n² for all large n. The four numbers are upper bounds of constants c_3, c_4, c_5, c_6 which are given by explicit formulas, and the theorem is also proved with c_k + ε for every ε > 0. The sets are perturbed grids. In earlier constructions the points of a lattice line form a Horton set, which is split into two classes again and again. Here the points of a line are split into four classes at equally spaced heights in every step.
+
+    The project also proves that there are dense sets with few holes: for every α > √(2√3/π) = 1.05… there is a constant C such that for all large n there is a set of n points for which the ratio of the largest and the smallest distance is at most α√n and which has at most Cn² k-holes for every k ≥ 3 and none for k ≥ 7.
+
+    There are no hypotheses besides the conditions on ε and α.
+  authors:
+    - "Shadi Wang"
+  responsible_maintainers:
+    - "Shadi Wang"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.MG", "cs.CG"]
+  msc2020: ["52C10", "52C05", "11P21"]
+
+sources:
+  - title: "Planar point sets with at most 1.6015n² empty triangles, 1.8923n² empty convex quadrilaterals, 0.9801n² empty convex pentagons and 0.1894n² empty convex hexagons"
+    authors: ["Shadi Wang"]
+    id: "https://github.com/3dywang123-glitch/math20291223"
+    type: "original-proof"
+    location: "upper-bounds/paper/kholes.pdf, Theorem 1; small-spread/paper/spread.pdf, Corollary 2 (a), upper bounds"
+    relationship: "other"
+    note: >-
+      The results were first presented on 23 December 2026 in this GitHub repository, which contains an informal
+      paper, "Planar point sets with fewer empty convex polygons", together with the first version of the present
+      formalization. The paper has not been published in a journal and has not been reviewed. The literature was
+      searched up to 23 December 2026, and no smaller constants than those of Bárány and Valtr were found. This is
+      not a proof of novelty.
+    author_endorsement: "participated"
+  - title: "Planar point sets with a small number of empty convex polygons"
+    authors: ["I. Bárány", "P. Valtr"]
+    id: "https://doi.org/10.1556/SScMath.41.2004.2.4"
+    type: "paper"
+    location: "Studia Scientiarum Mathematicarum Hungarica 41 (2004), 243-266, Theorem 1"
+    relationship: "background"
+    note: >-
+      The best upper bounds known to us before: 1.6196n², 1.9397n², 1.0207n² and 0.2006n², up to an additive o(n²). The general
+      method of the present project is the one of this paper and of its predecessors: a grid is perturbed so that the
+      holes lie on at most three consecutive parallel lattice lines, and these holes are counted. The perturbation along the
+      lattice lines is different, and so is the count of the holes on a single line.
+    author_endorsement: "not-contacted"
+  - title: "On the minimum number of empty polygons in planar point sets"
+    authors: ["P. Valtr"]
+    id: "Studia Scientiarum Mathematicarum Hungarica 30 (1995), 155-163"
+    type: "paper"
+    relationship: "background"
+    note: "Introduces perturbed grids for upper bounds of h_k(n)."
+    author_endorsement: "not-contacted"
+  - title: "Planar sets with few empty convex polygons"
+    authors: ["A. Dumitrescu"]
+    id: "https://doi.org/10.1556/SScMath.36.2000.1-2.9"
+    type: "paper"
+    relationship: "background"
+    note: "Earlier upper bounds for h_k(n)."
+    author_endorsement: "not-contacted"
+  - title: "Sets with no empty convex 7-gons"
+    authors: ["J. D. Horton"]
+    id: "https://doi.org/10.4153/CMB-1983-077-8"
+    type: "paper"
+    relationship: "background"
+    note: "The construction of arbitrarily large sets without 7-holes, on which all these perturbations are based."
+    author_endorsement: "not-contacted"
+  - title: "Empty simplices in Euclidean space"
+    authors: ["I. Bárány", "Z. Füredi"]
+    id: "https://doi.org/10.4153/CMB-1987-064-1"
+    type: "paper"
+    relationship: "background"
+    note: "The lower bound h_3(n) ≥ n² - O(n log n), which shows that the order of magnitude of the bound for 3-holes is right."
+    author_endorsement: "not-contacted"
+  - title: "A superlinear lower bound on the number of 5-holes"
+    authors: ["O. Aichholzer", "M. Balko", "T. Hackl", "J. Kynčl", "I. Parada", "M. Scheucher", "P. Valtr", "B. Vogtenhuber"]
+    id: "https://doi.org/10.1016/j.jcta.2020.105236"
+    type: "paper"
+    relationship: "background"
+    note: "The best lower bounds known to us for h_3(n) and h_4(n), n² + Ω(n (log n)^(2/3)) and n²/2 + Ω(n (log n)^(3/4))."
+    author_endorsement: "not-contacted"
+  - title: "There are many 5-holes"
+    authors: ["O. Astudillo-Marbán", "O. Solé-Pi"]
+    id: "https://arxiv.org/abs/2603.18484"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The best lower bound known to us for h_5(n), of order n^(20/11). This preprint of 2026 still cites the constants of
+      Bárány and Valtr as the best upper bounds.
+    author_endorsement: "not-contacted"
+  - title: "Convex independent sets and 7-holes in restricted planar point sets"
+    authors: ["P. Valtr"]
+    id: "https://doi.org/10.1007/BF02187831"
+    type: "paper"
+    location: "Discrete & Computational Geometry 7 (1992), 135-152"
+    relationship: "background"
+    note: >-
+      Constructs arbitrarily large dense sets without 7-holes, and shows that the number √(2√3/π) in exists_dense cannot be
+      made smaller. The theorem exists_dense adds the quadratic bound for the numbers of smaller holes. Its proof takes a perturbed
+      hexagonal lattice in a disc.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/3dywang123-glitch/math20291223"
+    relationship: "other"
+    note: >-
+      The folder upper-bounds/lean contains the first version of this formalization, by the same author. The present
+      version has the same proofs. It was ported to the module system of Lean, and the statements were collected in
+      Challenge.lean.
+  - id: "https://doi.org/10.4230/LIPIcs.ITP.2024.35"
+    relationship: "independent"
+    note: >-
+      B. Subercaseaux, W. Nawrocki, J. Gallicchio, C. Codel, M. Carneiro, M. J. H. Heule, Formal verification of the
+      empty hexagon number, ITP 2024. A Lean 4 proof that every set of 30 points in general position has a 6-hole. It is about the
+      existence of a hole, not about the number of holes, and none of its code is used here.
+
+status:
+  scope: >-
+    The project proves the upper bounds for h_3(n), ..., h_6(n) in Theorem 1 of the informal paper "Planar point sets with
+    fewer empty convex polygons" and the upper bounds in Corollary 2 (a) of the companion paper on point sets of small spread.
+    Not formalized are the asymptotic formula of Theorem 1 for the explicit sets P_m, Theorem 2 (a computer-assisted lower bound for
+    perturbed square grids) and the remarks at the end of the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Planar.constants_lt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "upper-bounds/comparator.json"
+    - declaration: "Planar.exists_few_holes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "upper-bounds/comparator.json"
+    - declaration: "Planar.exists_few_holes_decimal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "upper-bounds/comparator.json"
+    - declaration: "Planar.h_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "upper-bounds/comparator.json"
+    - declaration: "Planar.exists_dense"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "upper-bounds/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        Large language models which worked as agents with access to a computer. They chose the problem, found the construction, the
+        theorems and their proofs, searched the literature, and wrote the informal paper, the computer programs, all Lean files of
+        this project, its documentation and this file. The names of the models are left out at the request of the author.
+      prompting_notes: >-
+        The author initiated the project and set its goals. The mathematical content did not come from the author.
+  notes: "The work was done in December 2026."
+
+fidelity:
+  divergences: >-
+    Theorem 1 of the informal paper gives explicit sets P_m of m² points with X_k(P_m) = c_k m⁴ + o(m⁴). The formal statement says that sets
+    with at most (c_k + ε)n² k-holes exist for all large n, which is what is needed for the bounds for h_k(n). The formal proof uses grids with K columns
+    and L rows, where K is fixed and L tends to infinity, and a perturbation which is found by averaging over all signatures, in place of the explicit sets.
+    So it does not need the equidistribution statement of the paper, and it gives upper bounds only, not an asymptotic formula. In exists_few_holes and
+    exists_dense the number N from which on the statement holds is not explicit. The function h_k(n) is defined as an infimum of a set of natural
+    numbers. This set is not empty, because there are sets of n points in general position for every n.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No person has reviewed the statements, the definitions or the proofs, and the author has not checked them. The language
+    models which wrote the project compared the formal statements with the informal paper. The proofs were accepted by the kernel of Lean
+    and by other proof checkers which are part of the Lean toolchain; see the README.
+
+alignment:
+  namespace: "Planar"
+  statements:
+    - source: "c_3 < 1.6015, c_4 < 1.8923, c_5 < 0.9801, c_6 < 0.1894; formulas (2) and (3)"
+      lean: "Planar.constants_lt"
+      module: "Solution.lean, KHoles/Final.lean (constants_lt, c3_eq, c6_eq)"
+      status: "proved"
+      note: "The constants are defined in Challenge.lean by the formulas (2) and (3) of the paper."
+    - source: "Theorem 1, upper bounds with the exact constants"
+      lean: "Planar.exists_few_holes"
+      module: "Solution.lean, KHoles/Main.lean (main_theorem)"
+      status: "proved"
+    - source: "Theorem 1, upper bounds with the decimal constants"
+      lean: "Planar.exists_few_holes_decimal"
+      module: "Solution.lean, KHoles/Main.lean (theorem_1)"
+      status: "proved"
+    - source: "Theorem 1, upper bounds for h_3(n), h_4(n), h_5(n), h_6(n)"
+      lean: "Planar.h_le"
+      module: "Solution.lean, KHoles/Main.lean (h_bounds)"
+      status: "proved"
+    - source: "Companion paper on point sets of small spread, Corollary 2 (a), upper bounds"
+      lean: "Planar.exists_dense"
+      module: "Solution.lean, KHoles/Dense.lean (dense_upper)"
+      status: "proved"
+    - source: "Theorem 1, asymptotic formula for the explicit sets P_m"
+      lean: ""
+      module: ""
+      status: "not-formalized"
+    - source: "Theorem 2, lower bound for small perturbations of the square grid"
+      lean: ""
+      module: ""
+      status: "not-formalized"
+
+acknowledgements: "The project uses the library Mathlib."

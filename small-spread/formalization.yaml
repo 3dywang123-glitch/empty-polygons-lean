@@ -1,0 +1,308 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Many empty pentagons and hexagons in point sets of small spread"
+  description: |-
+    Let P be a finite set of points in the plane, no three of them on a line. A k-hole of P is a set of k points of P in convex position whose convex hull contains no other point of P. The spread Δ of P is the ratio of the largest and the smallest distance between two points of P.
+
+    This project proves that every set of n points with spread Δ has at least ⌊n/10⌋⁴/(4π²nΔ²) 5-holes and at least ⌊n/30⌋⁴/(4π²nΔ²) 6-holes. The bound for 6-holes is proved under an explicit hypothesis, namely the theorem of Heule and Scheucher (2024) that every set of 30 points has a 6-hole. In particular, dense sets, that is, sets with spread O(√n), have quadratically many 5-holes and, with the same hypothesis, quadratically many 6-holes. For general sets the best lower bounds known to us are of order n^(20/11) for 5-holes and of order n for 6-holes. The project also proves that every sufficiently large dense set of n points has at least (1+ε)n² 3-holes and at least (1/2+ε)n² 4-holes, where ε > 0 depends only on the bound for Δ/√n.
+
+    Similar bounds are proved for coloured point sets. A set of n points with spread Δ which is coloured with two colours determines at least ⌊n/10⌋⁴/(4π²nΔ²) empty triangles with three vertices of the same colour. For other sets of colours there is a general statement about triangles with at most s interior points, in which the existence of one such triangle among any g points is a hypothesis.
+
+    All bounds which involve the spread follow from one inequality without any assumption on the spread. Let 𝓛 be a hereditary pattern, that is, a rule which assigns to every point set a family of its subsets such that the members for the part of a set in a convex region are also members for the whole set. If every set of g points has at least h members, then the sum of diam P / diam L over all members L of every set P of n points is at least (2h/π)⌊n/g⌋². The proof is an averaging argument over thin strips in random directions.
+
+    The theorem of Harborth (1978) that every set of 10 points has a 5-hole and two identities of García (2012) are used in the proofs. They are not assumed, but proved in this project.
+  authors:
+    - "Shadi Wang"
+  responsible_maintainers:
+    - "Shadi Wang"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.MG", "cs.CG"]
+  msc2020: ["52C10", "05D10", "60D05"]
+
+sources:
+  - title: "Lower bounds for the numbers of 5-holes, 6-holes and almost empty monochromatic triangles of a planar point set in terms of its spread"
+    authors: ["Shadi Wang"]
+    id: "https://github.com/3dywang123-glitch/math20291223"
+    type: "original-proof"
+    location: "small-spread/paper/spread.pdf, Theorems 1, 3, 4, 5, 9 and Corollary 2"
+    relationship: "other"
+    note: >-
+      The results were first presented on 23 December 2026 in this GitHub repository, which contains an informal
+      paper, "Many empty pentagons and hexagons in point sets of small spread", together with the first version of
+      the present formalization. The paper has not been published in a journal and has not been reviewed. The
+      literature was searched up to 23 December 2026, and no earlier source for the bounds in terms of the spread
+      was found. This is not a proof of novelty.
+    author_endorsement: "participated"
+  - title: "Happy ending: an empty hexagon in every set of 30 points"
+    authors: ["M. J. H. Heule", "M. Scheucher"]
+    id: "https://doi.org/10.1007/978-3-031-57246-3_5"
+    type: "paper"
+    location: "TACAS 2024, Lecture Notes in Computer Science 14570, pp. 61-80"
+    relationship: "background"
+    note: >-
+      The theorem that every set of 30 points in general position has a 6-hole is a hypothesis of six_holes and
+      dense_six_holes. It is not proved in this project.
+    author_endorsement: "not-contacted"
+  - title: "Konvexe Fünfecke in ebenen Punktmengen"
+    authors: ["H. Harborth"]
+    id: "Elemente der Mathematik 33 (1978), 116-118"
+    type: "paper"
+    relationship: "other"
+    note: >-
+      Theorem: every set of 10 points in general position has a 5-hole. It is used in five_holes, dense_five_holes,
+      dense_three_and_four_holes and two_colours, and it is proved in this project (Spread.harborth), not assumed.
+      The formal proof is different from the one in the source: a propositional formula is refuted by a resolution
+      proof with 631 derived clauses, which was found with a SAT solver and is checked by the kernel of Lean.
+    author_endorsement: "not-contacted"
+  - title: "A note on the number of empty triangles"
+    authors: ["A. García"]
+    id: "https://doi.org/10.1007/978-3-642-34191-5_24"
+    type: "paper"
+    location: "EGC 2011, Lecture Notes in Computer Science 7579, pp. 249-257"
+    relationship: "other"
+    note: >-
+      The identities which express the numbers of 3-holes and 4-holes by the numbers of those which are generated by
+      5-holes are used in dense_three_and_four_holes. They are proved in this project (Spread.garcia₃ and
+      Spread.garcia₄), not assumed.
+    author_endorsement: "not-contacted"
+  - title: "Convex independent sets and 7-holes in restricted planar point sets"
+    authors: ["P. Valtr"]
+    id: "https://doi.org/10.1007/BF02187831"
+    type: "paper"
+    location: "Discrete & Computational Geometry 7 (1992), 135-152"
+    relationship: "background"
+    note: >-
+      Studies dense point sets, constructs arbitrarily large dense sets without 7-holes, and uses thin rectangles in
+      random position for a different purpose.
+    author_endorsement: "not-contacted"
+  - title: "There are many 5-holes"
+    authors: ["O. Astudillo-Marbán", "O. Solé-Pi"]
+    id: "https://arxiv.org/abs/2603.18484"
+    type: "paper"
+    relationship: "background"
+    note: "The best lower bound known to us for the number of 5-holes of a general set, of order n^(20/11)."
+    author_endorsement: "not-contacted"
+  - title: "A superlinear lower bound on the number of 5-holes"
+    authors: ["O. Aichholzer", "M. Balko", "T. Hackl", "J. Kynčl", "I. Parada", "M. Scheucher", "P. Valtr", "B. Vogtenhuber"]
+    id: "https://doi.org/10.1016/j.jcta.2020.105236"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The first superlinear lower bound for 5-holes, and the best lower bounds known to us for the numbers of 3-holes
+      and 4-holes of a general set, n² + Ω(n (log n)^(2/3)) and n²/2 + Ω(n (log n)^(3/4)).
+    author_endorsement: "not-contacted"
+  - title: "Almost empty monochromatic triangles in planar point sets"
+    authors: ["D. Basu", "K. Basu", "B. B. Bhattacharya", "S. Das"]
+    id: "https://doi.org/10.1016/j.dam.2015.05.033"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      For c ≥ 2 colours, every sufficiently large set has a monochromatic triangle with at most c - 2 interior points.
+      So the hypothesis of coloured_triangles holds for s = c - 2 and some g. This is not proved in this project.
+    author_endorsement: "not-contacted"
+  - title: "On almost empty monochromatic triangles and convex quadrilaterals in colored point sets"
+    authors: ["J. Cravioto-Lagos", "A. C. González-Martínez", "T. Sakai", "J. Urrutia"]
+    id: "https://doi.org/10.1007/s00373-019-02081-8"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      For c ≥ 4 colours the hypothesis of coloured_triangles holds even for s = c - 3 and some g. This is not proved
+      in this project.
+    author_endorsement: "not-contacted"
+  - title: "On the number of almost empty monochromatic triangles"
+    authors: ["B. B. Bhattacharya", "S. Das", "S. S. Islam", "A. Mohapatra", "I. Paul", "S. Sen"]
+    id: "https://arxiv.org/abs/2601.18951"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Lower bounds for general coloured sets, of order n^(4/3) for at most c - 2 interior points, and the question whether
+      there is a superlinear bound for c ≥ 4 and at most c - 3 interior points.
+    author_endorsement: "not-contacted"
+  - title: "Quadratically many empty monochromatic triangles in two-colored point sets"
+    id: "https://laxarchive.org/lax-331100/"
+    type: "other"
+    relationship: "background"
+    note: >-
+      A manuscript of 2026 with a Lean proof, written by an AI system. It shows that every large set with two colours
+      determines quadratically many empty monochromatic triangles, without an assumption on the spread. So for large n
+      and small spread the statement two_colours adds only the explicit constant and the short proof. The other
+      statements of this project do not follow from it.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/3dywang123-glitch/math20291223"
+    relationship: "other"
+    note: >-
+      The folder small-spread/lean contains the first version of this formalization, by the same author. The present
+      version has the same proofs. It was ported to the module system of Lean, and the statements were collected in
+      Challenge.lean.
+  - id: "https://doi.org/10.4230/LIPIcs.ITP.2024.35"
+    relationship: "independent"
+    note: >-
+      B. Subercaseaux, W. Nawrocki, J. Gallicchio, C. Codel, M. Carneiro, M. J. H. Heule, Formal verification of the
+      empty hexagon number, ITP 2024. A Lean 4 proof, with verified SAT certificates, of the theorem which is the
+      hypothesis of six_holes and dense_six_holes. None of its code is used here, and the hypothesis has not been
+      connected formally with that development.
+  - id: "https://laxarchive.org/lax-331100/"
+    relationship: "independent"
+    note: >-
+      The formalization which belongs to the manuscript on two-coloured point sets listed under sources. None of its
+      code is used here.
+
+status:
+  scope: >-
+    The ten theorems in comparator.json are the main results of the informal paper: Theorem 1, the lower bounds for
+    k = 5, 6 in Corollary 2 (a), Corollary 2 (b), Theorem 3, Theorem 4, Theorem 5 and Theorem 9. The project also proves the
+    lemmas, propositions and corollaries of the paper. The upper bounds in Corollary 2 (a) are proved in the project
+    upper-bounds of the same repository (Planar.exists_dense). The remarks in the last section of the paper are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Spread.five_holes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+    - declaration: "Spread.six_holes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+      literature_dependencies:
+        - statement: "Every set of 30 points in general position has a 6-hole (explicit hypothesis of the theorem)"
+          source: "Heule and Scheucher, Happy ending: an empty hexagon in every set of 30 points"
+    - declaration: "Spread.dense_five_holes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+    - declaration: "Spread.dense_six_holes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+      literature_dependencies:
+        - statement: "Every set of 30 points in general position has a 6-hole (explicit hypothesis of the theorem)"
+          source: "Heule and Scheucher, Happy ending: an empty hexagon in every set of 30 points"
+    - declaration: "Spread.dense_three_and_four_holes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+    - declaration: "Spread.two_colours"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+    - declaration: "Spread.coloured_triangles"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+      literature_dependencies:
+        - statement: "Every set of g points has a monochromatic triangle with at most s interior points (explicit hypothesis of the theorem)"
+          source: "Basu, Basu, Bhattacharya, Das for s = c - 2; Cravioto-Lagos, González-Martínez, Sakai, Urrutia for c ≥ 4 and s = c - 3"
+    - declaration: "Spread.weighted_inequality"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+    - declaration: "Spread.members_of_large_diameter"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+    - declaration: "Spread.members_of_small_spread"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "small-spread/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        Large language models which worked as agents with access to a computer. They chose the problem, found the theorems
+        and their proofs, searched the literature, and wrote the informal paper, the test programs, all Lean files of this
+        project, its documentation and this file. The names of the models are left out at the request of the author.
+      prompting_notes: >-
+        The author initiated the project and set its goals. The mathematical content did not come from the author.
+    - method: "other"
+      tool_setup: >-
+        The SAT solver CaDiCaL found the refutation which is used in the proof of Harborth's theorem. The solver does not have to be
+        trusted, because the refutation is checked by the kernel of Lean.
+  notes: "The work was done in December 2026."
+
+fidelity:
+  divergences: >-
+    Differences between the formal statements and the informal paper. (1) For two colours the paper mentions that every
+    set of 9 points has an empty monochromatic triangle. The formal statement two_colours uses 10 points, which follows from
+    the theorem of Harborth, and so it has ⌊n/10⌋ in place of ⌊n/9⌋. (2) A colouring is a function on the whole plane, not only on the
+    point set. (3) Theorem 3 of the paper is formulated for the values of s for which the existence of the triangles is known. The formal
+    statement coloured_triangles has the existence as a hypothesis for an arbitrary set of colours and arbitrary s and g. (4) A triangle
+    is represented by the set of its vertices, and the points which are counted are the points of the set in the closed triangle which are not vertices.
+    In general position they lie in the interior. (5) The spread of a set with at most one point is 0 in the formal version, and
+    a quotient with denominator 0 is 0 in Lean. This affects only sets with at most one point, for which the lower bounds are 0.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No person has reviewed the statements, the definitions or the proofs, and the author has not checked them. The language
+    models which wrote the project compared the formal statements with the informal paper. The proofs were accepted by the kernel of Lean
+    and by the other proof checkers which are part of the Lean toolchain; see the README.
+
+alignment:
+  namespace: "Spread"
+  statements:
+    - source: "Theorem 1, 5-holes"
+      lean: "Spread.five_holes"
+      module: "Solution.lean, Spread/Theorem1.lean (theorem_1_pentagons)"
+      status: "proved"
+    - source: "Theorem 1, 6-holes"
+      lean: "Spread.six_holes"
+      module: "Solution.lean, Spread/Theorem1.lean (theorem_1)"
+      status: "proved"
+      note: "Hypothesis: every set of 30 points in general position has a 6-hole."
+    - source: "Corollary 2 (a), lower bound for k = 5"
+      lean: "Spread.dense_five_holes"
+      module: "Solution.lean, Spread/Theorem1.lean (dense_sets_pentagons)"
+      status: "proved"
+    - source: "Corollary 2 (a), lower bound for k = 6"
+      lean: "Spread.dense_six_holes"
+      module: "Solution.lean, Spread/Theorem1.lean (dense_sets)"
+      status: "proved"
+      note: "Hypothesis: every set of 30 points in general position has a 6-hole."
+    - source: "Corollary 2 (b)"
+      lean: "Spread.dense_three_and_four_holes"
+      module: "Solution.lean, Spread/Identities.lean (corollary_2b)"
+      status: "proved"
+    - source: "Theorem 3 for two colours"
+      lean: "Spread.two_colours"
+      module: "Solution.lean, Spread/Theorem1.lean"
+      status: "proved"
+      note: "With g = 10."
+    - source: "Theorem 3"
+      lean: "Spread.coloured_triangles"
+      module: "Solution.lean, Spread/Theorem1.lean (theorem_3)"
+      status: "proved"
+      note: "Hypothesis: every set of g points in general position determines a monochromatic triangle with at most s interior points."
+    - source: "Theorem 4"
+      lean: "Spread.weighted_inequality"
+      module: "Solution.lean, Spread/Main.lean (theorem_4)"
+      status: "proved"
+    - source: "Theorem 5"
+      lean: "Spread.members_of_large_diameter"
+      module: "Solution.lean, Spread/Main.lean (theorem_5)"
+      status: "proved"
+    - source: "Theorem 9"
+      lean: "Spread.members_of_small_spread"
+      module: "Solution.lean, Spread/SmallSpread.lean (theorem_9)"
+      status: "proved"
+
+acknowledgements: "The project uses the library Mathlib."

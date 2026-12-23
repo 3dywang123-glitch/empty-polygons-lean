@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Spread.five_holes",
+    "Spread.six_holes",
+    "Spread.dense_five_holes",
+    "Spread.dense_six_holes",
+    "Spread.dense_three_and_four_holes",
+    "Spread.two_colours",
+    "Spread.coloured_triangles",
+    "Spread.weighted_inequality",
+    "Spread.members_of_large_diameter",
+    "Spread.members_of_small_spread"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
